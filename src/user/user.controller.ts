@@ -1,8 +1,7 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateBlogDto, CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { CreateBlogDto } from './dto/create-blog.dto';
 
 @Controller('user')
 export class UserController {
@@ -14,8 +13,8 @@ export class UserController {
   }
   
   @Post('/blog')
-  createBlog(@Body() createBlogDto: CreateBlogDto, @Req() req) {
-    return this.userService.createBlog(createBlogDto, req.user.id);
+  createBlog(@Body() createBlogDto: CreateBlogDto) {
+    return this.userService.createBlog(createBlogDto);
   }
 
   @Get()

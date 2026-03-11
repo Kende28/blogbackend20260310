@@ -19,11 +19,19 @@ export class BlogsService {
   }
 
   findOne(id: number) {
-    return this.prisma.blog.findUnique({where: { id }});
+    return this.prisma.blog.findUnique({where: { id }, include: {author: {select: {id: true, username: true}}}});
   }
 
   update(id: number, updateBlogDto: UpdateBlogDto) {
     return this.prisma.blog.update({where: { id }, data: updateBlogDto});
+  }
+
+  changePublished(id: number) {
+    return this.prisma.blog.update({where: {id}, data: {published: true}})
+  }
+
+  changeNotpublished(id: number) {
+    return this.prisma.blog.update({where: {id}, data: {published: false}})
   }
 
   remove(id: number) {

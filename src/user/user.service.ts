@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateBlogDto, CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { CreateBlogDto } from './dto/create-blog.dto';
 import { PrismaService } from 'src/prisma.service';
 
 @Injectable()
@@ -12,13 +11,8 @@ export class UserService {
     return await this.prisma.user.create({ data: dto });
   }
 
-  async createBlog(dto: CreateBlogDto, userId: number) {
-    return await this.prisma.blog.create({
-      data: {
-        ...dto,
-        authorId: userId,
-      },
-    });
+  async createBlog(dto: CreateBlogDto) {
+    return await this.prisma.blog.create({data: dto});
   }
 
   async findAll() {

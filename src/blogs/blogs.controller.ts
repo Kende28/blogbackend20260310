@@ -21,6 +21,16 @@ export class BlogsController {
     return this.blogsService.update(+id, updateBlogDto);
   }
 
+  @Patch(':id/change_notpublished')
+  changeNotpublished(@Param('id') id: string) {
+    return this.blogsService.changeNotpublished(+id);
+  }
+
+  @Patch(':id/change_published')
+  changePublished(@Param('id') id: string) {
+    return this.blogsService.changePublished(+id);
+  }
+
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.blogsService.remove(+id);
